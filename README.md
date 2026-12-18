@@ -1,51 +1,70 @@
-# SQL Murder Mystery
+# El misteri de l'assassinat SQL
 
-![Illustration of a detective looking at evidence](174092-clue-illustration.png)
+![Il·lustració d'un detectiu que mira un tauler d'indicis](174092-clue-illustration.png)
 
-There's been a Murder in SQL City! The SQL Murder Mystery is designed to be both a self-directed lesson to learn SQL concepts and commands and a fun game for experienced SQL users to solve an intriguing crime.
+Hi ha hagut un assassinat a Tarragona! El misteri de l'assassinat SQL està dissenyat per ser alhora una lliçó autoguiada per aprendre conceptes i ordres d'SQL i un joc divertit per a usuaris experimentats d'SQL que vulguin resoldre un crim intrigant.
 
-If you just want to solve the mystery, go to [mystery.knightlab.com](https://mystery.knightlab.com). If you're new to SQL, you may want to start at [our walkthrough](https://mystery.knightlab.com/walkthrough.html). It won't teach you everything about SQL, but it should teach you all that you need to solve the mystery.  
+Si només vols resoldre el misteri, ves a [mystery.knightlab.com](https://mystery.knightlab.com). Si ets nou en SQL, potser vols començar pel [nostre recorregut guiat](https://mystery.knightlab.com/walkthrough.html). No t'ensenyarà tot el que hi ha sobre SQL, però hauria d'ensenyar-te tot el que necessites per resoldre el misteri.
 
-## What Else is Here?
+## Què més hi ha aquí?
 
-Before we built the web-based version, we designed this for people to download and solve on their own computer. If you're interested in that, read on.
+Abans de construir la versió web, vam dissenyar això perquè la gent ho descarregués i resolgués el misteri al seu ordinador. Si t'interessa, continua llegint.
 
-## What you need to solve on your own computer
+## Què necessites per resoldre-ho al teu ordinador
 
-* **sql-murder-mystery.db**: This SQLite database file contains all the data that you will be working with.
-* **prompt**: Depending on your experience level with SQL, find the prompt in either the [prompt_experienced](https://github.com/NUKnightLab/sql-mysteries/blob/master/prompt_experienced.pdf) file or the [prompt_beginner](https://github.com/NUKnightLab/sql-mysteries/blob/master/prompt_beginner.pdf) file.
-* **[reference](https://github.com/NUKnightLab/sql-mysteries/blob/master/reference.pdf)**: This is a crash course on SQL concepts and commands.
-* **a SQLite environment of your choice**: For beginners, we recommend using [SQLiteStudio](https://sqlitestudio.pl/), which is a good graphical interface to use to inspect your data and write queries.
+* **sql-murder-mystery.db**: Aquest fitxer de base de dades SQLite conté totes les dades amb què treballaràs.
+* **prompt**: Segons el teu nivell d'experiència amb SQL, trobaràs l'enunciat a [prompt_experienced](https://github.com/NUKnightLab/sql-mysteries/blob/master/prompt_experienced.pdf) o a [prompt_beginner](https://github.com/NUKnightLab/sql-mysteries/blob/master/prompt_beginner.pdf).
+* **[reference](https://github.com/NUKnightLab/sql-mysteries/blob/master/reference.pdf)**: Un curs intensiu sobre conceptes i ordres d'SQL.
+* **un entorn SQLite al teu gust**: Per a principiants, recomanem fer servir [SQLiteStudio](https://sqlitestudio.pl/), que és una bona interfície gràfica per inspeccionar les dades i escriure consultes.
 
-## Getting Started
-* **For SQL beginners**: start with the reference, read the [prompt_beginner](https://github.com/NUKnightLab/sql-mysteries/blob/master/prompt_beginner.pdf) file, then get started by [installing SQLiteStudio and loading the db file](https://github.com/NUKnightLab/sql-mysteries/blob/master/sqlite_studio.pdf). If you get stuck at any point, feel free to refer back to the reference, or file a [GitHub issue](https://github.com/NUKnightLab/sql-mysteries/issues) so we can know where our instructions need to be improved.
+## Per començar
+* **Per a principiants d'SQL**: comença pel reference, llegeix el fitxer [prompt_beginner](https://github.com/NUKnightLab/sql-mysteries/blob/master/prompt_beginner.pdf) i posa't en marxa [instal·lant SQLiteStudio i carregant el fitxer de la base de dades](https://github.com/NUKnightLab/sql-mysteries/blob/master/sqlite_studio.pdf). Si et quedes encallat en algun moment, pots tornar al reference quan vulguis, o obrir una [incidència a GitHub](https://github.com/NUKnightLab/sql-mysteries/issues) perquè puguem millorar les instruccions.
 
-* **For experienced SQL users**: read the [prompt_experienced](https://github.com/NUKnightLab/sql-mysteries/blob/master/prompt_experienced.pdf) file, then download the sql-murder-mystery.db file and use a SQL environment of your choice to solve the mystery. You can use the reference to refresh your memory of SQL. Try to complete the activity all within your SQL environment (without writing down notes)!
+* **Per a usuaris experimentats d'SQL**: llegeix el fitxer [prompt_experienced](https://github.com/NUKnightLab/sql-mysteries/blob/master/prompt_experienced.pdf), després descarrega el fitxer sql-murder-mystery.db i fes servir l'entorn SQL que prefereixis per resoldre el misteri. Pots fer servir el reference per refrescar la memòria sobre SQL. Intenta completar l'activitat del tot dins del teu entorn SQL (sense prendre notes)!
 
 
-## Checking the Solution
-Write the following queries in your SQL environment to check whether you've found the right murderer:
+## Comprovar la solució
+Escriu les consultes següents al teu entorn SQL per comprovar si has trobat l'assassí correcte:
 
 ```SQL
-INSERT INTO solution VALUES (1, "Insert the name of the person you found here");
+INSERT INTO solution VALUES (1, "Insereix aquí el nom de la persona que has trobat");
 
 SELECT value FROM solution;
 ```
 
 
-## Authors
+## Docker
+
+La branca `cat` publica automàticament una imatge a GitHub Container Registry amb la GitHub Action `.github/workflows/docker-publish.yml`:
+
+```bash
+docker run --rm -p 8080:8080 ghcr.io/krosk93/sql-mysteries:latest
+```
+
+Obre [http://localhost:8080](http://localhost:8080) al navegador.
+
+Per construir-la i executar-la localment:
+
+```bash
+docker build -t sql-mysteries .
+docker run --rm -p 8080:8080 sql-mysteries
+```
+
+La imatge parteix de `scratch`, inclou només BusyBox `httpd` i els fitxers necessaris per al joc, i s'executa amb l'usuari `nobody` al port `8080`.
+
+## Autors
 
 * [Joon Park](https://twitter.com/JoonParkMusic)
 * [Cathy He](https://twitter.com/Cathy_MeiyingHe)
 
-## Inspiration
-This murder mystery was inspired by [a crime in the neighboring Terminal City](https://github.com/veltman/clmystery "command-line murder mystery").
+## Inspiració
+Aquest misteri d'assassinat es va inspirar en [un crim a la veïna Terminal City](https://github.com/veltman/clmystery "misteri d'assassinat de línia d'ordres").
 
-## Copyright and License
-Original code for this project is released under [the MIT License](https://github.com/NUKnightLab/sql-mysteries/blob/master/LICENSE). 
+## Copyright i llicència
+El codi original d'aquest projecte es publica sota [la llicència MIT](https://github.com/NUKnightLab/sql-mysteries/blob/master/LICENSE).
 
-Original text and other content is released under [Creative Commons CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). 
+El text original i la resta de contingut d'aquest projecte es publiquen sota [Creative Commons CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-SQL query custom web components used here were adapted from code created and released to the public domain by Zi Chong Kao, creator of [Select Star SQL](https://selectstarsql.com/).
+Els components web personalitzats de consultes SQL utilitzats aquí estan adaptats a partir de codi creat i alliberat al domini públic per Zi Chong Kao, creador de [Select Star SQL](https://selectstarsql.com/).
 
-[Detective image by rambleron](https://www.vecteezy.com/vector-art/174092-clue-illustration) used under Vecteezy's free license.
+[Imatge del detectiu de rambleron](https://www.vecteezy.com/vector-art/174092-clue-illustration) utilitzada sota la llicència gratuïta de Vecteezy.

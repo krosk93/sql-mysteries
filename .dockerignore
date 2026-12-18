@@ -1,0 +1,10 @@
+.git
+.github
+.gitignore
+.DS_Store
+*.pdf
+*.csv
+README.md
+LICENSE
+requirements.txt
+scripts/lodash.js
