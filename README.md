@@ -50,7 +50,7 @@ docker build -t sql-mysteries .
 docker run --rm -p 8080:8080 sql-mysteries
 ```
 
-La imatge parteix de `scratch`, inclou només BusyBox `httpd` i els fitxers necessaris per al joc, i s'executa amb l'usuari `nobody` al port `8080`.
+La imatge parteix de `scratch`, inclou un servidor HTTP estàtic en Go (concurrent, `keep-alive`, gzip i cache), els assets precomprimits i només els fitxers necessaris per al joc, i s'executa amb l'usuari `nobody` al port `8080`.
 
 ## Autors
 
